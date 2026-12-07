@@ -1,0 +1,15 @@
+# Pixel Studio — repository agent instructions
+
+## Scope
+Build reusable browser-based 2D pixel games using the bundled Pixelcore engine. The current task is technical environment setup, not a game narrative. Use only the creative brief explicitly supplied for each game. Never import previous chat stories, names, characters, worlds or endings. Do not publish personal creative material or reference images to this public repository. Do not push or merge to main without explicit approval.
+
+## Official engine and workflow
+Read `skills/pixelcore/SKILL.md` first. This is the authoritative bundled skill (v0.2.0 at initial setup). Read its referenced sections for the requested deliverable, and consult script --help and engine module headers rather than inventing APIs. Use `skills/pixelcore/scripts/ref.mjs --route game` for a game. Generate independent projects using the official `new-project.mjs` with `--kind game` and a chosen resolution. Keep the original engine, license and upstream files intact. No extra paid API, Unity or external engine by default.
+
+Use the six official primitive families: plane, shape, form, material, light operator and motion operator. Write DECISIONS.md and a plan first; block out, light, refine materials, animate, verify. Compute lighting instead of painting it into albedo; use deliberate palette ramps, clustered details, layered depth, fixed-step motion and integer pixel scaling when possible. References are style inputs, not textures. Compare 640x360 and 960x540 only if the subject and performance merit it; do not mandate a resolution across every game.
+
+## Cloud and device validation
+Use Node >=22 and the shipped scripts. Run selftest when possible. If Chromium startup or WebGL2 context creation is blocked by the cloud environment, do not weaken security settings or report a passing rendering test. Run available Node-based scene/logic tests (including node-run for game movement when supported), inspect build and syntax, and use build-single to export standalone HTML. Check the actual script arguments with --help. Provide a working preview link when available and an HTML download. Require an actual device screenshot or user confirmation for visual rendering, and separately verify touch controls, movement, collision, interaction, audio and frame pacing. Report cloud render limitations and actual device checks separately. Do not claim completed visual QA when screenshots cannot be captured; use the official handover process where supported and accurately report blockers. Keep test results and next steps in a state file.
+
+## Next implementation
+Start with one neutral, non-narrative scene using the official game starter, one controllable figure, a few depth planes, computed light and shadows, patterned materials, a subtle environmental animation and one interaction. Add touch input and audio only after basic movement works. Reuse official modules where available; do not implement all future game features upfront. Deliver the single HTML, source, decisions, test report and state. Only after this vertical slice passes device checks, add reusable modules as required by future briefs.
