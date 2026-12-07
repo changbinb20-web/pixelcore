@@ -1,0 +1,36 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 Shikhar
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>압력 시험장 · Pixel Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:#12252a;color:#f5e7c6;font:16px Roboto,system-ui,sans-serif}main{width:min(100%,960px);padding:clamp(10px,2.8vw,32px)}header,footer,.readings,.controls,.group{display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{font:700 11px monospace;letter-spacing:.19em;color:#efb66b}h1{font-size:clamp(22px,3.5vw,40px);margin:3px 0 10px;letter-spacing:-.055em}.readings{flex-direction:column;align-items:flex-end;font:700 14px monospace}#meters{display:flex;gap:4px}i{width:23px;height:5px;background:#48605e}i.on{background:#98ffd0}.frame{position:relative;width:100%;aspect-ratio:16/9;background:#0e1d21;outline:1px solid #56706b}canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;outline:0}#marks{pointer-events:none}#err{position:absolute;left:5px;bottom:5px;color:#fff;background:#64372e;max-width:95%;overflow-wrap:anywhere}.line{display:flex;justify-content:space-between;align-items:center;padding:12px 0;gap:8px}#task{font-weight:650}#mode,small{font:12px monospace;color:#bbcac4}.controls{padding:6px 0 12px}.group{gap:6px}button{border:1px solid #58716f;border-radius:5px;background:#253e42;color:#f2eacf;font:700 15px Roboto,system-ui;padding:11px 17px;min-height:44px;cursor:pointer;touch-action:none;user-select:none}button:active,.held{background:#59766d}.action{background:#efb367;color:#27251d}.move{min-width:53px}footer{border-top:1px solid #48605e;padding-top:8px}footer button{padding:3px 8px;background:none;border:0;font-size:13px}#task{font-size:clamp(12px,2vw,16px)}@media(orientation:landscape) and (max-height:550px){main{width:min(100%,calc((100svh - 100px)*1.7778));padding:3px}header h1{font-size:15px;margin:0}.brand,footer small{display:none}.controls{position:fixed;left:5px;right:5px;bottom:2px;pointer-events:none}.controls .group{pointer-events:auto}.line{padding:3px}footer{justify-content:center;padding:0}footer button{min-height:32px}}
+</style></head><body><main>
+<header><div><span class="brand">PIXEL STUDIO</span><h1>압력 시험장</h1></div><div class="readings"><span id="count" aria-label="작동한 계기">00 / 03</span><div id="meters"><i></i><i></i><i></i></div></div></header>
+<div class="frame"><canvas width="480" height="270" id="view" tabindex="0" aria-label="압력 시험장 게임 화면"></canvas><canvas id="marks" width="480" height="270" aria-hidden="true"></canvas><span id="err" role="alert"></span></div>
+<div class="line"><span id="task" role="status">시험장 준비 중…</span><span id="mode"></span></div>
+<div class="controls"><div class="group"><button class="move" data-action="left" aria-label="왼쪽 이동">◀</button><button class="move" data-action="right" aria-label="오른쪽 이동">▶</button></div><div class="group"><button data-action="jump">점프</button><button class="action" data-action="interact">작동</button></div></div>
+<footer><small>← → 이동 · Space 점프 · E 작동</small><div><button id="sound" aria-pressed="false">소리 끔</button><button id="reset">다시 시작</button></div></footer></main>
+<script>addEventListener('error',e=>document.getElementById('err').textContent=e.message);addEventListener('unhandledrejection',e=>document.getElementById('err').textContent=String(e.reason && e.reason.message || e.reason));</script>
+<script type="module" src="main.js"></script></body></html>
